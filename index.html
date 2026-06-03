@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravi Foods AI Complaint Analytics Dashboard</title>
+    <!-- Favicon: Simple Checkmark Icon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232a9d8f'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Linked Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-brand">
+            <div class="header-logo">
+                <!-- Food Shield AI SVG Icon -->
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C11.5 2 6 4 6 4V10C6 15.55 10.16 20.73 12 22C13.84 20.73 18 15.55 18 10V4C18 4 12.5 2 12 2M12 6.5C13.93 6.5 15.5 8.07 15.5 10C15.5 11.93 13.93 13.5 12 13.5C10.07 13.5 8.5 11.93 8.5 10C8.5 8.07 10.07 6.5 12 6.5M12 8.5C11.17 8.5 10.5 9.17 10.5 10C10.5 10.83 11.17 11.5 12 11.5C12.83 11.5 13.5 10.83 13.5 10C13.5 9.17 12.83 8.5 12 8.5Z"/>
+                </svg>
+            </div>
+            <div class="header-title">
+                <h1>Ravi Foods AI Complaint Analytics</h1>
+            </div>
+        </div>
+        <div class="header-badge">
+            <span class="pulse-dot"></span>
+            AI Engine Active — Powered by NLP
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main>
+
+        <!-- KPI Grid Row -->
+        <div class="kpi-row">
+            <!-- Total Complaints -->
+            <div class="kpi-card total">
+                <div>
+                    <div class="kpi-label">Total Complaints</div>
+                    <div class="kpi-value-container">
+                        <div class="kpi-value" id="kpi-total">156</div>
+                    </div>
+                </div>
+                <div class="kpi-footer">Historical benchmark count</div>
+            </div>
+            <!-- Avg Resolution Time -->
+            <div class="kpi-card avg-res">
+                <div>
+                    <div class="kpi-label">Avg Resolution</div>
+                    <div class="kpi-value-container">
+                        <div class="kpi-value">2.4 days</div>
+                        <span class="kpi-trend trend-down">↓38%</span>
+                    </div>
+                </div>
+                <div class="kpi-footer">SLA speed improvement</div>
+            </div>
+            <!-- Escalated Count -->
+            <div class="kpi-card escalated">
+                <div>
+                    <div class="kpi-label">Escalated</div>
+                    <div class="kpi-value-container">
+                        <div class="kpi-value" id="kpi-escalated">12</div>
+                        <span class="kpi-trend trend-up">↑3</span>
+                    </div>
+                </div>
+                <div class="kpi-footer">Active critical triggers</div>
+            </div>
+            <!-- Resolved Today -->
+            <div class="kpi-card resolved-today">
+                <div>
+                    <div class="kpi-label">Resolved Today</div>
+                    <div class="kpi-value-container">
+                        <div class="kpi-value" id="kpi-resolved">18</div>
+                        <span class="kpi-trend trend-up">↑60%</span>
+                    </div>
+                </div>
+                <div class="kpi-footer">Closed in last 24h</div>
+            </div>
+            <!-- CSAT Score -->
+            <div class="kpi-card csat">
+                <div>
+                    <div class="kpi-label">CSAT Score</div>
+                    <div class="kpi-value-container">
+                        <div class="kpi-value">4.2/5</div>
+                        <span class="kpi-trend trend-up">↑0.4</span>
+                    </div>
+                </div>
+                <div class="kpi-footer">Distributor survey index</div>
+            </div>
+        </div>
+
+        <!-- 2-Column Content Layout -->
+        <div class="content-grid">
+            
+            <!-- Left Column: Intake Form -->
+            <div class="card">
+                <div class="card-header-title">
+                    <span>Log New Customer Complaint</span>
+                    <svg viewBox="0 0 24 24"><path d="M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M19,19H5V5H19V19M17,12H12V17H17V12M17,7H7V10H17V7M10,12H7V17H10V12Z"/></svg>
+                </div>
+                
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="cust_name">Customer Name</label>
+                        <input type="text" id="cust_name" class="form-control" placeholder="Enter distributor/store name" />
+                    </div>
+                    <div class="form-group">
+                        <label for="region_select">Region</label>
+                        <select id="region_select" class="form-control">
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Vijayawada">Vijayawada</option>
+                            <option value="Visakhapatnam">Visakhapatnam</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Chennai">Chennai</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="complaint_text">Complaint Description</label>
+                    <textarea id="complaint_text" class="form-control" placeholder="Describe the issue in detail (e.g. stale biscuit batch, torn namkeen seals, wrong invoicing)..."></textarea>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="channel_select">Channel</label>
+                        <select id="channel_select" class="form-control">
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Phone Call">Phone Call</option>
+                            <option value="Email">Email</option>
+                            <option value="Field Visit">Field Visit</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dist_code">Distributor Code</label>
+                        <input type="text" id="dist_code" class="form-control" placeholder="e.g. DIST-HYD-042" />
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-clear" onclick="clearForm()">Clear</button>
+                    <button type="button" class="btn-submit-ai" onclick="submitComplaint()">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle;"><path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2M11 6H13V10H11V6M11 12H13V18H11V12Z"/></svg>
+                        Submit &amp; Analyze with AI
+                    </button>
+                </div>
+
+                <!-- AI Result Box -->
+                <div class="ai-result-box" id="ai-result-box">
+                    <div class="ai-result-header" id="ai-loader-title">
+                        <span class="loader-spinner"></span>
+                        AI Engine analyzing text...
+                    </div>
+                    <div class="ai-result-tags" id="ai-tags-container"></div>
+                    <div class="ai-result-insight" id="ai-insight-text"></div>
+                </div>
+            </div>
+
+            <!-- Right Column: List View -->
+            <div class="card">
+                <div class="register-header">
+                    <h2>Detailed Complaint Register</h2>
+                    <div class="register-controls">
+                        <div class="tab-container">
+                            <button class="tab-btn active" id="tab-all" onclick="switchTab('all')">📋 All</button>
+                            <button class="tab-btn" id="tab-new" onclick="switchTab('new')">📝 New</button>
+                        </div>
+                        <input type="text" id="search-input" class="form-control search-input" placeholder="Search customer, issue..." oninput="handleSearch()" />
+                    </div>
+                </div>
+                
+                <div class="scrollable-complaints-list" id="complaints-list">
+                    <!-- Cards will be populated dynamically -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Analytical Widgets Grid -->
+        <div class="widgets-row">
+            
+            <!-- Resolution Status Matrix -->
+            <div class="card">
+                <div class="card-header-title">
+                    <span>Resolution Status Matrix</span>
+                    <svg viewBox="0 0 24 24"><path d="M5,3H19A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3M5,5V19H19V5H5M7,7H17V9H7V7M7,11H17V13H7V11M7,15H14V17H7V15Z"/></svg>
+                </div>
+                <div class="status-matrix">
+                    <div class="status-cell cell-pending">
+                        <div class="status-val" id="status-pending">1</div>
+                        <div class="status-lbl">Pending</div>
+                    </div>
+                    <div class="status-cell cell-progress">
+                        <div class="status-val" id="status-progress">5</div>
+                        <div class="status-lbl">In Progress</div>
+                    </div>
+                    <div class="status-cell cell-resolved">
+                        <div class="status-val" id="status-resolved">1</div>
+                        <div class="status-lbl">Resolved</div>
+                    </div>
+                    <div class="status-cell cell-escalated">
+                        <div class="status-val" id="status-escalated">2</div>
+                        <div class="status-lbl">Escalated</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Root Cause Alerts Panel -->
+            <div class="card">
+                <div class="card-header-title">
+                    <span>Root Cause Alerts</span>
+                    <svg viewBox="0 0 24 24" style="fill: var(--primary-red);"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,16H13V18H11V16M11,6H13V14H11V6Z"/></svg>
+                </div>
+                <div class="alerts-container">
+                    <div class="alert-item">
+                        <span class="alert-icon">⚠️</span>
+                        <div class="alert-content">
+                            <div class="alert-top">
+                                <span class="alert-title">Stale Biscuits Batch #RF-2024-0892</span>
+                                <span class="alert-badge">2 Reports</span>
+                            </div>
+                            <p class="alert-description">Distributor reports of expired biscuit stock leaking to retail shelves in Hyderabad.</p>
+                        </div>
+                    </div>
+                    <div class="alert-item">
+                        <span class="alert-icon">⚠️</span>
+                        <div class="alert-content">
+                            <div class="alert-top">
+                                <span class="alert-title">Namkeen Sealing Line 3 Leakage</span>
+                                <span class="alert-badge">2 Reports</span>
+                            </div>
+                            <p class="alert-description">Repeat reports of oily packets due to thermal sealing deviations in packaging.</p>
+                        </div>
+                    </div>
+                    <div class="alert-item alert-warn">
+                        <span class="alert-icon">⚠️</span>
+                        <div class="alert-content">
+                            <div class="alert-top">
+                                <span class="alert-title">Vijayawada Delivery Delay</span>
+                                <span class="alert-badge">Active</span>
+                            </div>
+                            <p class="alert-description">Transport vehicle issues causing cookies delivery transit delays of 5+ days.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Insights Panel -->
+            <div class="card">
+                <div class="card-header-title">
+                    <span>AI Trend Insights</span>
+                    <svg viewBox="0 0 24 24"><path d="M12,2L14.76,8.76L22,12L14.76,15.24L12,22L9.24,15.24L2,12L9.24,8.76L12,2M12,5.75L10.6,9.25L7.1,10.65L10.6,12.05L12,15.55L13.4,12.05L16.9,10.65L13.4,9.25L12,5.75M19,17.5L20,20L22.5,21L20,22L19,24.5L18,22L15.5,21L18,20L19,17.5M6,2L7,4.5L9.5,5.5L7,6.5L6,9L5,6.5L2.5,5.5L5,4.5L6,2Z"/></svg>
+                </div>
+                <div class="insights-pills">
+                    <span class="insight-pill pill-red">🚨 Expired batches route to Quality (98%)</span>
+                    <span class="insight-pill pill-green">✓ SLA resolution speed raised 38%</span>
+                    <span class="insight-pill pill-blue">ℹ️ Packaging issues are concentrated in Hyderabad</span>
+                    <span class="insight-pill pill-green">✓ CSAT increased to 4.2 (+0.4)</span>
+                    <span class="insight-pill pill-red">🚨 Delay reports up 15% in Vijayawada</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+            
+            <!-- Category Trend Chart -->
+            <div class="card">
+                <div class="card-header-title">Category Trend (6-Week Volume)</div>
+                <div class="chart-wrapper">
+                    <canvas id="categoryTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Severity Donut Chart -->
+            <div class="card">
+                <div class="card-header-title">Severity Distribution</div>
+                <div class="chart-wrapper">
+                    <canvas id="severityDonutChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Regional Distribution Chart -->
+            <div class="card">
+                <div class="card-header-title">Complaints by Region</div>
+                <div class="chart-wrapper">
+                    <canvas id="regionBarChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        Powered by <strong>AI Resolution Engine v3.0</strong> — Ravi Foods Pvt. Ltd. | Intelligent Food Supply Operations
+    </footer>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripting Logic Link -->
+    <script src="app.js"></script>
+</body>
+</html>
